@@ -17,3 +17,21 @@ jobs:
       
       - name: lint
         run: npm run lint
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get code 
+        uses: actions/checkout@v3
+      
+      - name: Install NodeJs
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+      
+      - name: Install Dependencies
+        run: npm ci
+      
+      - name: lint
+        run: npm run test
+    
+
