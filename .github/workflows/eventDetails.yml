@@ -4,6 +4,8 @@ jobs:
   eventDetails:
     runs-on: ubuntu-latest
     steps:
+      - name: echo announcement
+        run: echo "these are the event details"
       - name: echo event details
-        run: echo "${{toJSON(github)}}"
+        run: echo "${{toJSON(github.event)}}"
  
